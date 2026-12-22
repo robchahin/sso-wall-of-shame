@@ -1,0 +1,11 @@
+---
+name: OpenProject
+base_pricing: €5.95 per user/month
+sso_pricing: €10.95 per user/month
+percent_increase: 184%
+vendor_url: https://www.openproject.org/
+pricing_source: https://www.openproject.org/pricing/
+updated_at: 2026-12-22
+# Optional fields — include only if relevant:
+# vendor_note: SSO requires the Enterprise plan, which bundles other features.
+# pricing_source_info: Pricing comes from a quote
