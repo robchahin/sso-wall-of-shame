@@ -5,12 +5,20 @@ description: >-
 
 url: https://sso.tax
 
-# Not included by default but throws a Liquid exception if not present;
-# error only thrown in GHA, not during local builds
+# Required by jekyll-github-metadata in the hosted build.
 repository: robchahin/sso-wall-of-shame
 
 kramdown:
+  input: GFM
   parse_block_html: true
+  hard_wrap: false
+  gfm_quirks: paragraph_end
+  syntax_highlighter_opts:
+    default_lang: plaintext
+
+sass:
+  style: compressed
+  sourcemap: never
 
 collections:
   - vendors

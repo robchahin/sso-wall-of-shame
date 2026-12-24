@@ -33,21 +33,21 @@ on:
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     permissions:
       contents: read
       pull-requests: write
 
     steps:
       - name: Checkout base branch
-        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v7.0.1
         # Default checkout under pull_request_target is the base branch (main).
         # Scripts, tests, and workflow files are always trusted.
         # Under workflow_dispatch the default checkout is also main.
 
       - name: Resolve PR context
         id: pr-context
-        uses: actions/github-script@d7906e4ad0b1822421a7e6a35d5ca353c962f410 # actions/github-script@v6
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # actions/github-script@v9.0.0
         with:
           script: |
             let prNumber, headSha, baseSha;
@@ -89,9 +89,9 @@ jobs:
           fi
 
       - name: Setup Python
-        uses: actions/setup-python@7f4fc3e22c37d6ff65e88745f38bd3157c663f7c # actions/setup-python@v4
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # actions/setup-python@v7.1.0
         with:
-          python-version: '3.x'
+          python-version: '3.14'
 
       - name: Install Dependencies
         run: |
@@ -192,7 +192,7 @@ jobs:
           fi
 
       - name: Manage PR Labels
-        uses: actions/github-script@d7906e4ad0b1822421a7e6a35d5ca353c962f410 # actions/github-script@v6
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # actions/github-script@v9.0.0
         if: steps.changed-vendors.outputs.any_changed == 'true'
         with:
           script: |
@@ -253,7 +253,7 @@ jobs:
             }
 
       - name: Comment on PR
-        uses: actions/github-script@d7906e4ad0b1822421a7e6a35d5ca353c962f410 # actions/github-script@v6
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # actions/github-script@v9.0.0
         if: steps.validate.outputs.should_comment == 'true'
         with:
           script: |
