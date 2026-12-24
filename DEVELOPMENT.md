@@ -17,8 +17,8 @@ git push sso-integ origin/main:main --force
 
 ## Local Development
 
-- Ruby 3.4.8 (pinned in `.ruby-version`). Use [mise](https://mise.jdx.dev/) or [rbenv](https://github.com/rbenv/rbenv) to pick up the pinned version automatically — your system Ruby will almost certainly be wrong.
-- Python 3 with PyYAML for the validation script and tests
+- Ruby 3.4.13 (pinned in `.ruby-version`). Use [mise](https://mise.jdx.dev/) or [rbenv](https://github.com/rbenv/rbenv) to install that version locally. The project enables mise's Ruby version-file support so the local and CI builds use the same Ruby.
+- Python 3.14 with PyYAML from `scripts/requirements.txt` for the validation script and tests
 - `bundle install && bundle exec jekyll serve` to preview locally
 - `vendor/` (used by Bundler) and `venv/` (used by tests) are in both `.gitignore` and `_config.yml` exclude list
 
@@ -29,9 +29,12 @@ git push sso-integ origin/main:main --force
 Workflows with a `workflow_dispatch` trigger can be tested on any branch via the CLI, even if the workflow doesn't exist on main yet:
 
 ```bash
+gh workflow run jekyll.yml --ref fix/my-feature
 gh workflow run validate-vendors.yml --ref feat/my-feature
 gh workflow run check-links.yml --ref feat/dead-link-checker
 ```
+
+The Jekyll workflow builds on Ubuntu 26.04 using the Ruby version in `.ruby-version`. Only runs on `main` deploy the generated artifact to GitHub Pages.
 
 This is the primary way to test workflow changes before merging.
 

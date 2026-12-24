@@ -1,7 +1,7 @@
 ---
 ---
 
-@import "site-theme";
+@use "site-theme";
 
 // === Color schemes ===
 
@@ -186,7 +186,7 @@ tr {
 // Reflows each table row into a labelled card. No JS required — search and sort
 // continue to operate on <tr> nodes as before.
 
-@include small {
+@include site-theme.small {
   .main-content table {
     display: block;
     overflow: visible;
