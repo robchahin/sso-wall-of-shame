@@ -1,9 +1,10 @@
 ---
-base_pricing: $15 per u/m
-vendor_note: SSO price based on 25 users - SSO is available as an account add on or at the price-unlisted enterprise tier.
+base_pricing: $15 per seat/month
+vendor_note: SAML SSO is available on qualifying Enterprise plans. Sanity publishes the Growth seat price and quotes Enterprise pricing individually.
 name: Sanity
-percent_increase: 373%
-pricing_source: https://www.sanity.io/pricing
-sso_pricing: $70.96 per u/m
-updated_at: 2024-01-23
+pricing_source:
+  - https://www.sanity.io/pricing
+  - https://www.sanity.io/docs/developer-guides/sso-saml
+sso_pricing: Contact sales
+updated_at: 2026-12-01
 vendor_url: https://www.sanity.io
