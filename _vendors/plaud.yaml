@@ -1,0 +1,12 @@
+---
+name: Plaud.ai
+base_pricing: $8.33 per user/month
+sso_pricing: $37.92 per user/month
+percent_increase: 355%
+vendor_url: https://www.plaud.ai
+pricing_source:
+  - https://www.plaud.ai/pages/plaud-ai-plan-pricing
+  - https://support.plaud.ai/hc/en-us/articles/63440013216281-Enterprise-SSO-for-Plaud-Team
+updated_at: 2026-12-18
+vendor_note: SAML SSO requires the Team plan at $25 per user/month plus an additional $155 per user/year, with a minimum of 10 users.
+pricing_source_info: SAML SSO pricing was provided by Plaud Sales.
